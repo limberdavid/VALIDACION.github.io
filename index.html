@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limber Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <h1 class="logo">LIMBER</h1>
+        <p class="tagline">Formulario Inteligente de Registro</p>
+    </header>
+
+    <form id="registrationForm" class="form">
+
+        <div class="field">
+            <input type="text" id="username" placeholder=" " />
+            <label>Usuario</label>
+            <span class="msg"></span>
+            <span class="ok">✔</span>
+        </div>
+
+        <div class="field">
+            <input type="email" id="email" placeholder=" " />
+            <label>Correo</label>
+            <span class="msg"></span>
+            <span class="ok">✔</span>
+        </div>
+
+        <div class="field">
+            <input type="password" id="password" placeholder=" " />
+            <label>Contraseña</label>
+            <span class="msg"></span>
+            <span class="ok">✔</span>
+
+            <div class="rules">
+                <p id="req-length">• 8 caracteres</p>
+                <p id="req-upper">• 1 mayúscula</p>
+                <p id="req-num">• 1 número</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <input type="password" id="confirmPassword" placeholder=" " />
+            <label>Confirmar contraseña</label>
+            <span class="msg"></span>
+            <span class="ok">✔</span>
+        </div>
+
+        <div class="field">
+            <input type="number" id="age" placeholder=" " />
+            <label>Edad</label>
+            <span class="msg"></span>
+            <span class="ok">✔</span>
+        </div>
+
+        <div class="terms">
+            <input type="checkbox" id="terms">
+            <label for="terms">Acepto los términos</label>
+            <span class="msg"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" disabled>
+            🚀 Crear cuenta
+        </button>
+
+        <div id="formSummary" class="summary"></div>
+    </form>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

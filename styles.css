@@ -1,0 +1,166 @@
+:root {
+    --bg: #0f172a;
+    --card: #020617;
+    --accent: #22d3ee;
+    --text: #e5e7eb;
+    --error: #fb7185;
+    --success: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #22d3ee, #020617);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+}
+
+.app {
+    width: 420px;
+    background: rgba(2,6,23,0.9);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 2.6rem;
+    letter-spacing: 6px;
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+}
+
+.tagline {
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.field {
+    position: relative;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    background: #020617;
+    border: 2px solid #1e293b;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.field label {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 0.75rem;
+    background: #020617;
+    padding: 0 6px;
+    color: var(--accent);
+}
+
+.field.valid input {
+    border-color: var(--success);
+}
+
+.field.invalid input {
+    border-color: var(--error);
+}
+
+.ok {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    display: none;
+    color: var(--success);
+}
+
+.field.valid .ok {
+    display: block;
+}
+
+.msg {
+    font-size: 0.8rem;
+    color: var(--error);
+    margin-top: 4px;
+    display: block;
+}
+
+.rules {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.rules .ok {
+    display: inline;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 14px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #22d3ee;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.summary {
+    display: none;
+    background: #022c22;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border-left: 4px solid var(--success);
+}
+
+.summary.show {
+    display: block;
+}
